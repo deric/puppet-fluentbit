@@ -50,6 +50,8 @@ jobs:
         ruby:
           - "3.2"
           - "3.3"
+          - "3.4"
+          - "4.0"
         # Puppet 9 gems are only published to Perforce's private registry,
         # OpenVox is the API compatible open source distribution of Puppet.
         openvox:

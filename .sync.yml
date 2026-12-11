@@ -18,9 +18,14 @@ appveyor.yml:
   paths:
     - '/.vscode/'
     - '/.devcontainer/'
+# The files below are not managed by PDK: the PDK templates only support the
+# proprietary puppet gem and puppetlabs_spec_helper, while this module is
+# tested against OpenVox using voxpupuli-test and voxpupuli-acceptance.
 spec/spec_helper.rb:
-  coverage_report: true
+  unmanaged: true
 Gemfile:
-  optional:
-    ':system_tests':
-      - gem: 'voxpupuli-acceptance'
+  unmanaged: true
+Rakefile:
+  unmanaged: true
+.rubocop.yml:
+  unmanaged: true

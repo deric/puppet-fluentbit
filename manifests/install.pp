@@ -5,7 +5,7 @@ class fluentbit::install {
   assert_private()
 
   stdlib::ensure_packages([$fluentbit::package_name], {
-      ensure  => $fluentbit::package_ensure,
+    ensure => $fluentbit::package_ensure,
   })
 
   if ($fluentbit::manage_service and $fluentbit::restart_on_upgrade) {

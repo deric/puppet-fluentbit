@@ -6,6 +6,8 @@ All notable changes to this project will be documented in this file.
 
 **Changes**
 
+ - Add support for Puppet 9 and OpenVox 9: require `puppet >= 8.0.0 < 10.0.0` or `openvox >= 8.0.0 < 10.0.0`
+ - Switch test tooling from `puppetlabs_spec_helper` to `voxpupuli-test`. Unit tests run against the OpenVox 8 and 9 gems (select with `OPENVOX_GEM_VERSION`), acceptance tests against the `openvox8` and `openvox9` collections.
  - [**BC**] Install the Debian/Ubuntu repository key as an apt keyring (`/etc/apt/keyrings/fluentbit.asc`, `signed-by`) instead of via the removed `apt-key` command. The `fluentbit::repo::debian::key_fingerprint` parameter was replaced by `key_name`, and `puppetlabs/apt` >= 9.2.0 is now required.
 
 ## [2026-09-18] Release 2.3.0

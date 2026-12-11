@@ -3,8 +3,7 @@
 require 'spec_helper'
 
 describe 'fluentbit' do
-  _, os_facts = on_supported_os.first
-  let(:facts) { os_facts }
+  let(:facts) { on_supported_os.values.first }
 
   context 'with default parameters' do
     it { is_expected.to compile.with_all_deps }
@@ -236,11 +235,11 @@ describe 'fluentbit' do
       {
         format: 'classic',
         parsers: {
-          'json': {
-            'format': 'json',
-            'time_key': 'time',
-            'time_format': '%d/%b/%Y:%H:%M:%S %z',
-          }
+          json: {
+            format: 'json',
+            time_key: 'time',
+            time_format: '%d/%b/%Y:%H:%M:%S %z',
+          },
         },
       }
     end
@@ -256,11 +255,11 @@ describe 'fluentbit' do
       {
         format: 'yaml',
         parsers: {
-          'json': {
-            'format': 'json',
-            'time_key': 'time',
-            'time_format': '%d/%b/%Y:%H:%M:%S %z',
-          }
+          json: {
+            format: 'json',
+            time_key: 'time',
+            time_format: '%d/%b/%Y:%H:%M:%S %z',
+          },
         },
       }
     end
@@ -268,14 +267,14 @@ describe 'fluentbit' do
     it {
       is_expected.to contain_file('/etc/fluent-bit/parsers.yaml')
         .with_content(<<~YAML # rubocop:disable Style/TrailingCommaInArguments
-                      ---
-                      parsers:
-                      - name: json
-                        format: json
-                        time_key: time
-                        time_format: "%d/%b/%Y:%H:%M:%S %z"
-                      multiline_parsers: []
-                      YAML
+          ---
+          parsers:
+          - name: json
+            format: json
+            time_key: time
+            time_format: "%d/%b/%Y:%H:%M:%S %z"
+          multiline_parsers: []
+        YAML
                      )
     }
   end
@@ -285,12 +284,12 @@ describe 'fluentbit' do
       {
         format: 'classic',
         inputs: {
-          'syslog': {
-            'plugin': 'tail',
-            'properties': {
-              'Path': '/var/log/syslog',
-            }
-          }
+          syslog: {
+            plugin: 'tail',
+            properties: {
+              Path: '/var/log/syslog',
+            },
+          },
         },
       }
     end
@@ -304,8 +303,8 @@ describe 'fluentbit' do
     it {
       is_expected.to contain_fluentbit__pipeline('syslog')
         .with({
-                'plugin': 'tail',
-          'pipeline': 'input',
+                plugin: 'tail',
+                pipeline: 'input',
               })
     }
   end
@@ -315,12 +314,12 @@ describe 'fluentbit' do
       {
         format: 'yaml',
         inputs: {
-          'syslog': {
-            'plugin': 'tail',
-            'properties': {
-              'path': '/var/log/syslog',
-            }
-          }
+          syslog: {
+            plugin: 'tail',
+            properties: {
+              path: '/var/log/syslog',
+            },
+          },
         },
       }
     end
@@ -328,22 +327,22 @@ describe 'fluentbit' do
     it {
       is_expected.to contain_file('/etc/fluent-bit/pipelines/input-syslog.yaml')
         .with_content(<<~YAML # rubocop:disable Style/TrailingCommaInArguments
-                      ---
-                      pipeline:
-                        inputs:
-                        - name: tail
-                          alias: syslog
-                          db: "/opt/fluent-bit/db/syslog"
-                          path: "/var/log/syslog"
-                      YAML
+          ---
+          pipeline:
+            inputs:
+            - name: tail
+              alias: syslog
+              db: "/opt/fluent-bit/db/syslog"
+              path: "/var/log/syslog"
+        YAML
                      )
     }
 
     it {
       is_expected.to contain_fluentbit__pipeline('syslog')
         .with({
-                'plugin': 'tail',
-                'pipeline': 'input',
+                plugin: 'tail',
+                pipeline: 'input',
               })
     }
   end
@@ -352,14 +351,14 @@ describe 'fluentbit' do
     let(:params) do
       {
         outputs: {
-          'prometheus': {
-            'plugin': 'prometheus_exporter',
-            'properties': {
-              'match': 'nginx.metrics.*',
-              'host': '0.0.0.0',
-              'port': '2021',
-            }
-          }
+          prometheus: {
+            plugin: 'prometheus_exporter',
+            properties: {
+              match: 'nginx.metrics.*',
+              host: '0.0.0.0',
+              port: '2021',
+            },
+          },
         },
       }
     end
@@ -373,8 +372,8 @@ describe 'fluentbit' do
     it {
       is_expected.to contain_fluentbit__pipeline('prometheus')
         .with({
-                'plugin': 'prometheus_exporter',
-          'pipeline': 'output',
+                plugin: 'prometheus_exporter',
+                pipeline: 'output',
               })
     }
   end

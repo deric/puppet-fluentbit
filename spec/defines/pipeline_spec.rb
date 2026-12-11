@@ -3,8 +3,7 @@
 require 'spec_helper'
 
 describe 'fluentbit::pipeline' do
-  _, os_facts = on_supported_os.first
-  let(:facts) { os_facts }
+  let(:facts) { on_supported_os.values.first }
 
   context 'input plugin in classic format' do
     let(:pre_condition) { "class { 'fluentbit': format => 'classic' }" }
@@ -15,7 +14,7 @@ describe 'fluentbit::pipeline' do
         plugin: 'tail',
         properties: {
           path: '/var/log/syslog',
-        }
+        },
       }
     end
 
@@ -34,7 +33,7 @@ describe 'fluentbit::pipeline' do
         plugin: 'tail',
         properties: {
           path: '/var/log/syslog',
-        }
+        },
       }
     end
 
@@ -43,14 +42,14 @@ describe 'fluentbit::pipeline' do
     it {
       is_expected.to contain_file('/etc/fluent-bit/pipelines/input-tail.yaml')
         .with_content(<<~YAML # rubocop:disable Style/TrailingCommaInArguments
-                        ---
-                        pipeline:
-                          inputs:
-                          - name: tail
-                            alias: tail
-                            db: "/opt/fluent-bit/db/tail"
-                            path: "/var/log/syslog"
-                      YAML
+          ---
+          pipeline:
+            inputs:
+            - name: tail
+              alias: tail
+              db: "/opt/fluent-bit/db/tail"
+              path: "/var/log/syslog"
+        YAML
                      )
     }
   end

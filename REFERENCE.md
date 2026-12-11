@@ -40,7 +40,7 @@ The fluentbit class.
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 include fluentbit
@@ -125,11 +125,15 @@ Data type: `Boolean`
 Whether to manage the storage directory. `storage_path` must be defined.
 Default value: true
 
+Default value: `true`
+
 ##### <a name="-fluentbit--config_dir"></a>`config_dir`
 
 Data type: `Stdlib::Absolutepath`
 
 Absolute path to directory where configuration files are stored.
+
+Default value: `'/etc/fluent-bit'`
 
 ##### <a name="-fluentbit--pipelines_dir"></a>`pipelines_dir`
 
@@ -137,11 +141,15 @@ Data type: `String`
 
 Directory name for pipelines, relative to `$config_dir`
 
+Default value: `'pipelines'`
+
 ##### <a name="-fluentbit--scripts_dir"></a>`scripts_dir`
 
 Data type: `String`
 
 Directory name for scripts, relative to `$config_dir`
+
+Default value: `'lua-scripts'`
 
 ##### <a name="-fluentbit--data_dir"></a>`data_dir`
 
@@ -149,11 +157,15 @@ Data type: `Stdlib::Absolutepath`
 
 Path to data directory that will be used by plugins using DB feature.
 
+Default value: `'/opt/fluent-bit/db'`
+
 ##### <a name="-fluentbit--binary_file"></a>`binary_file`
 
 Data type: `Stdlib::Absolutepath`
 
 Path of the daemon binary.
+
+Default value: `'/opt/fluent-bit/bin/fluent-bit'`
 
 ##### <a name="-fluentbit--config_file"></a>`config_file`
 
@@ -162,11 +174,15 @@ Data type: `String`
 The name of the main config file, relative to `$config_dir` and  without extension.
 Default `fluent-bit`.
 
+Default value: `'fluent-bit'`
+
 ##### <a name="-fluentbit--config_file_mode"></a>`config_file_mode`
 
 Data type: `Stdlib::Filemode`
 
 File mode to apply to the daemon configuration file
+
+Default value: `'0644'`
 
 ##### <a name="-fluentbit--config_folder_mode"></a>`config_folder_mode`
 
@@ -174,12 +190,16 @@ Data type: `Stdlib::Filemode`
 
 File mode to apply folders managed by the module
 
+Default value: `'0750'`
+
 ##### <a name="-fluentbit--storage_path"></a>`storage_path`
 
 Data type: `Optional[Stdlib::Absolutepath]`
 
 Set an optional location in the file system to store streams and chunks of data.
 If this parameter is not set, Input plugins can only use in-memory buffering.
+
+Default value: `'/opt/fluent-bit/storage'`
 
 ##### <a name="-fluentbit--storage_sync"></a>`storage_sync`
 
@@ -189,6 +209,8 @@ Configure the synchronization mode used to store the data into the file system.
 It can take the values normal or full.
 Default value: 'normal'
 
+Default value: `'normal'`
+
 ##### <a name="-fluentbit--storage_checksum"></a>`storage_checksum`
 
 Data type: `Boolean`
@@ -196,6 +218,8 @@ Data type: `Boolean`
 Enable the data integrity check when writing and reading data from the filesystem.
 The storage layer uses the CRC32 algorithm.
 Default value: false
+
+Default value: `false`
 
 ##### <a name="-fluentbit--storage_backlog_mem_limit"></a>`storage_backlog_mem_limit`
 
@@ -206,6 +230,8 @@ number of Chunks that can be up in memory.
 This is the setting to use to control memory usage when you enable storage.type filesystem.
 Default value: 128
 
+Default value: `'5M'`
+
 ##### <a name="-fluentbit--storage_max_chunks_up"></a>`storage_max_chunks_up`
 
 Data type: `Optional[Integer]`
@@ -215,6 +241,8 @@ not delivered and are still in the storage layer, these are called backlog data.
 This option configure a hint of maximum value of memory to use when processing these records.
 Default value: 5M
 
+Default value: `128`
+
 ##### <a name="-fluentbit--storage_metrics"></a>`storage_metrics`
 
 Data type: `Boolean`
@@ -222,6 +250,8 @@ Data type: `Boolean`
 If http_server option has been enabled in the main [SERVICE] section, this option registers a new
 endpoint where internal metrics of the storage layer can be consumed.
 Default value: false
+
+Default value: `true`
 
 ##### <a name="-fluentbit--storage_delete_irrecoverable_chunks"></a>`storage_delete_irrecoverable_chunks`
 
@@ -231,12 +261,16 @@ When enabled, irrecoverable chunks will be deleted during runtime, and any other
 located in the configured storage path directory will be deleted when Fluent-Bit starts.
 Default value: false
 
+Default value: `false`
+
 ##### <a name="-fluentbit--health_check"></a>`health_check`
 
 Data type: `Boolean`
 
 Enable or disable health_check
 Default Off
+
+Default value: `false`
 
 ##### <a name="-fluentbit--hc_errors_count"></a>`hc_errors_count`
 
@@ -245,12 +279,16 @@ Data type: `Integer`
 Only in use if health_check is enabled. The error count after which the healcheck returns an error.
 Default 5
 
+Default value: `5`
+
 ##### <a name="-fluentbit--hc_retry_failure_count"></a>`hc_retry_failure_count`
 
 Data type: `Integer`
 
 Only in use if health_check is enabled. Retry count till a check returns an error
 Default 5
+
+Default value: `5`
 
 ##### <a name="-fluentbit--hc_period"></a>`hc_period`
 
@@ -259,11 +297,15 @@ Data type: `Integer`
 Only in use if health_check is enabled. Time period by second to count the error and retry failure data point
 Default 60
 
+Default value: `60`
+
 ##### <a name="-fluentbit--manage_plugins_file"></a>`manage_plugins_file`
 
 Data type: `Boolean`
 
 Whether to manage the enabled external plugins
+
+Default value: `true`
 
 ##### <a name="-fluentbit--plugins_file"></a>`plugins_file`
 
@@ -271,6 +313,8 @@ Data type: `String`
 
 Name of the plugins configuration file, relative to `$config_dir`,
 and without file extension.
+
+Default value: `'plugins'`
 
 ##### <a name="-fluentbit--plugins"></a>`plugins`
 
@@ -286,12 +330,16 @@ Data type: `Boolean`
 
 Whether to manage the stream processing configuration
 
+Default value: `true`
+
 ##### <a name="-fluentbit--streams_file"></a>`streams_file`
 
 Data type: `String`
 
 Name of the streams configuration file, relative to `$config_dir`,
 and without file extension.
+
+Default value: `'streams'`
 
 ##### <a name="-fluentbit--streams"></a>`streams`
 
@@ -315,12 +363,16 @@ Data type: `Boolean`
 
 Whether to manage the parser definitions
 
+Default value: `true`
+
 ##### <a name="-fluentbit--parsers_file"></a>`parsers_file`
 
 Data type: `String`
 
 Name of the parsers configuration file, relative to `$config_dir`,
 and without file extension.
+
+Default value: `'parsers'`
 
 ##### <a name="-fluentbit--parsers"></a>`parsers`
 
@@ -329,6 +381,8 @@ Data type: `Fluentbit::Parser`
 List of parser definitions.
 The default value consists of all the available definitions provided by the
 upstream project as of version 1.3
+
+Default value: `{ 'apache' => { 'format' => 'regex', 'regex' => '^(?<host>[^ ]*) [^ ]* (?<user>[^ ]*) \[(?<time>[^\]]*)\] "(?<method>\S+)(?: +(?<path>[^\"]*?)(?: +\S*)?)?" (?<code>[^ ]*) (?<size>[^ ]*)(?: "(?<referer>[^\"]*)" "(?<agent>[^\"]*)")?$', 'time_key' => 'time', 'time_format' => '%d/%b/%Y:%H:%M:%S %z' }, 'apache2' => { 'format' => 'regex', 'regex' => '^(?<host>[^ ]*) [^ ]* (?<user>[^ ]*) \[(?<time>[^\]]*)\] "(?<method>\S+)(?: +(?<path>[^ ]*) +\S*)?" (?<code>[^ ]*) (?<size>[^ ]*)(?: "(?<referer>[^\"]*)" "(?<agent>.*)")?$', 'time_key' => 'time', 'time_format' => '%d/%b/%Y:%H:%M:%S %z' }, 'apache_error' => { 'format' => 'regex', 'regex' => '^\[[^ ]* (?<time>[^\]]*)\] \[(?<level>[^\]]*)\](?: \[pid (?<pid>[^\]]*)\])?( \[client (?<client>[^\]]*)\])? (?<message>.*)$' }, 'nginx' => { 'format' => 'regex', 'regex' => '^(?<remote>[^ ]*) (?<host>[^ ]*) (?<user>[^ ]*) \[(?<time>[^\]]*)\] "(?<method>\S+)(?: +(?<path>[^\"]*?)(?: +\S*)?)?" (?<code>[^ ]*) (?<size>[^ ]*)(?: "(?<referer>[^\"]*)" "(?<agent>[^\"]*)")', 'time_key' => 'time', 'time_format' => '%d/%b/%Y:%H:%M:%S %z' }, 'k8s-nginx-ingress' => { 'format' => 'regex', 'regex' => '^(?<host>[^ ]*) - \[(?<real_ip>[^ ]*)\] - (?<user>[^ ]*) \[(?<time>[^\]]*)\] "(?<method>\S+)(?: +(?<path>[^\"]*?)(?: +\S*)?)?" (?<code>[^ ]*) (?<size>[^ ]*) "(?<referer>[^\"]*)" "(?<agent>[^\"]*)" (?<request_length>[^ ]*) (?<request_time>[^ ]*) \[(?<proxy_upstream_name>[^ ]*)\] (?<upstream_addr>[^ ]*) (?<upstream_response_length>[^ ]*) (?<upstream_response_time>[^ ]*) (?<upstream_status>[^ ]*) (?<last>[^$]*)', 'time_key' => 'time', 'time_format' => '%d/%b/%Y:%H:%M:%S %z' }, 'json' => { 'format' => 'json', 'time_key' => 'time', 'time_format' => '%d/%b/%Y:%H:%M:%S %z' }, 'docker' => { 'format' => 'json', 'time_key' => 'time', 'time_format' => '%Y-%m-%dT%H:%M:%S.%L', 'time_keep' => true }, 'docker-daemon' => { 'format' => 'regex', 'regex' => 'time="(?<time>[^ ]*)" level=(?<level>[^ ]*) msg="(?<msg>[^ ].*)"', 'time_key' => 'time', 'time_format' => '%Y-%m-%dT%H:%M:%S.%L', 'time_keep' => true }, 'syslog-rfc5424' => { 'format' => 'regex', 'regex' => '^\<(?<pri>[0-9]{1,5})\>1 (?<time>[^ ]+) (?<host>[^ ]+) (?<ident>[^ ]+) (?<pid>[-0-9]+) (?<msgid>[^ ]+) (?<extradata>(\[(.*?)\]|-)) (?<message>.+)$', 'time_key' => 'time', 'time_format' => '%Y-%m-%dT%H:%M:%S.%L%z', 'time_keep' => true }, 'syslog-rfc3164-local' => { 'format' => 'regex', 'regex' => '^(?:\<(?<pri>[0-9]+)\>)?(?<time>[^ ]* {1,2}[^ ]* [^ ]*) (?<ident>[a-zA-Z0-9_\/\.\-]*)(?:\[(?<pid>[0-9]+)\])?(?:[^\:]*\:)? *(?<message>.*)$', 'time_key' => 'time', 'time_format' => '%b %d %H:%M:%S', 'time_keep' => true }, 'syslog-rfc3164' => { 'format' => 'regex', 'regex' => '^(?:\<(?<pri>[0-9]+)\>)?(?<time>[^ ]* {1,2}[^ ]* [^ ]*) (?<host>[^ ]*) (?<ident>[a-zA-Z0-9_\/\.\-]*)(?:\[(?<pid>[0-9]+)\])?(?:[^\:]*\:)? *(?<message>.*)$/', 'time_key' => 'time', 'time_format' => '%b %d %H:%M:%S', 'time_keep' => true }, 'mongodb' => { 'format' => 'regex', 'regex' => '^(?<time>[^ ]*)\s+(?<severity>\w)\s+(?<component>[^ ]+)\s+\[(?<context>[^\]]+)]\s+(?<message>.*?) *(?<ms>(\d+))?(:?ms)?$', 'time_format' => '%Y-%m-%dT%H:%M:%S.%L', 'time_keep' => true, 'time_key' => 'time' }, 'cri' => { 'format' => 'regex', 'regex' => '^(?<time>[^ ]+) (?<stream>stdout|stderr) (?<logtag>[^ ]*) (?<message>.*)$', 'time_key' => 'time', 'time_format' => '%Y-%m-%dT%H:%M:%S.%L%z' }, 'kube-custom' => { 'format' => 'regex', 'regex' => '(?<tag>[^.]+)?\.?(?<pod_name>[a-z0-9](?:[-a-z0-9]*[a-z0-9])?(?:\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*)_(?<namespace_name>[^_]+)_(?<container_name>.+)-(?<docker_id>[a-z0-9]{64})\.log$' }, 'cinder' => { 'format' => 'regex', 'regex' => '^(?<log_time>[^ ][-.\d\+:T]+[ ]*[.:\d]*)\s+(?<pid>[^ ]\d+)\s+(?<severity>[^ ][.-_\w]+)\s+(?<component>[^ ][.-_\w]+)(\s+\[(-|(?<req_id>[^ ][-\w]*) (?<req_user>[^ ][-\w]*) (?<req_project>[^ ][-\w]*) (?<req_domain>[^ ][-\w]*) (?<req_user_domain>[^ ][-\w]*) (?<req_project_domain>[^ ][-\w]*))\]){1}\s+(?<message>.*)$', 'time_format' => '%Y-%m-%d %H:%M:%S.%L', 'time_keep' => false, 'time_key' => 'log_time' }, 'glance' => { 'format' => 'regex', 'regex' => '^(?<log_time>[^ ][-.\d\+:T]+[ ]*[.:\d]*)\s+(?<pid>[^ ]\d+)\s+(?<severity>[^ ][.-_\w]+)\s+(?<component>[^ ][.-_\w]+)(\s+\[(-|(?<req_id>[^ ][-\w]*) (?<req_user>[^ ][-\w]*) (?<req_project>[^ ][-\w]*) (?<req_domain>[^ ][-\w]*) (?<req_user_domain>[^ ][-\w]*) (?<req_project_domain>[^ ][-\w]*))\]){1}\s+(?<message>.*)$', 'time_format' => '%Y-%m-%d %H:%M:%S.%L', 'time_keep' => false, 'time_key' => 'log_time' }, 'heat' => { 'format' => 'regex', 'regex' => '^(?<log_time>[^ ][-.\d\+:T]+[ ]*[.:\d]*)\s+(?<pid>[^ ]\d+)\s+(?<severity>[^ ][.-_\w]+)\s+(?<component>[^ ][.-_\w]+)(\s+\[(-|(?<req_id>[^ ][-\w]*) (?<req_user>[^ ][-\w]*) (?<req_project>[^ ][-\w]*) (?<req_domain>[^ ][-\w]*) (?<req_user_domain>[^ ][-\w]*) (?<req_project_domain>[^ ][-\w]*))\]){1}\s+(?<message>.*)$', 'time_format' => '%Y-%m-%d %H:%M:%S.%L', 'time_keep' => false, 'time_key' => 'log_time' }, 'keystone' => { 'format' => 'regex', 'regex' => '^(?<log_time>[^ ][-.\d\+:T]+[ ]*[.:\d]*)\s+(?<pid>[^ ]\d+)\s+(?<severity>[^ ][.-_\w]+)\s+(?<component>[^ ][.-_\w]+)(\s+\[(-|(?<req_id>[^ ][-\w]*) (?<req_user>[^ ][-\w]*) (?<req_project>[^ ][-\w]*) (?<req_domain>[^ ][-\w]*) (?<req_user_domain>[^ ][-\w]*) (?<req_project_domain>[^ ][-\w]*))\]){1}\s+(?<message>.*)$', 'time_format' => '%Y-%m-%d %H:%M:%S.%L', 'time_keep' => false, 'time_key' => 'log_time' }, 'neutron' => { 'format' => 'regex', 'regex' => '^(?<log_time>[^ ][-.\d\+:T]+[ ]*[.:\d]*)\s+(?<pid>[^ ]\d+)\s+(?<severity>[^ ][.-_\w]+)\s+(?<component>[^ ][.-_\w]+)(\s+\[(-|(?<req_id>[^ ][-\w]*) (?<req_user>[^ ][-\w]*) (?<req_project>[^ ][-\w]*) (?<req_domain>[^ ][-\w]*) (?<req_user_domain>[^ ][-\w]*) (?<req_project_domain>[^ ][-\w]*))\]){1}\s+(?<message>.*)$', 'time_format' => '%Y-%m-%d %H:%M:%S.%L', 'time_keep' => false, 'time_key' => 'log_time' }, 'nova' => { 'format' => 'regex', 'regex' => '^(?<log_time>[^ ][-.\d\+:T]+[ ]*[.:\d]*)\s+(?<pid>[^ ]\d+)\s+(?<severity>[^ ][.-_\w]+)\s+(?<component>[^ ][.-_\w]+)(\s+\[(-|(?<req_id>[^ ][-\w]*) (?<req_user>[^ ][-\w]*) (?<req_project>[^ ][-\w]*) (?<req_domain>[^ ][-\w]*) (?<req_user_domain>[^ ][-\w]*) (?<req_project_domain>[^ ][-\w]*))\]){1}\s+(?<message>.*)$', 'time_format' => '%Y-%m-%d %H:%M:%S.%L', 'time_keep' => false, 'time_key' => 'log_time' }, 'crowbar' => { 'format' => 'regex', 'regex' => '^.*\[(?<log_time>[^ ][-.\d\+:]+T[:\d]*)([^\]])*?\]\s+?(?<severity>[^ ]\w+)([\s-]*):?\s+(?<message>.*)', 'time_format' => '%Y-%m-%dT%H:%M:%S', 'time_keep' => false, 'time_key' => 'log_time' }, 'chefclient' => { 'format' => 'regex', 'regex' => '^\[(?<log_time>[^ ][-.\d\+:]+T[:\d]*)([^\]])*?\]\s+(?<severity>[^ ]\w+):\s+(?<message>.*)$', 'time_format' => '%Y-%m-%dT%H:%M:%S', 'time_keep' => false, 'time_key' => 'log_time' }, 'mysql_error' => { 'format' => 'regex', 'regex' => '^(?<log_time>[^ +][-\d]+[\ T]*[:\dZ]+)\s*(?<myid>[^ ]\d+)\s+\[(?<severity>[^ ]\w+)\](\s+(?<subsystem>[^ ]\w+):){0,1}\s+(?<message>.*)$', 'time_format' => '%Y-%m-%d %H:%M:%S', 'time_keep' => false, 'time_key' => 'log_time' }, 'mysql_slow' => { 'format' => 'regex', 'regex' => '^# User\@Host:\s+(?<user>[^\@][\w\[\]]+)[@\s]+(?<dbhost>[^ ][-.\w]+)\s+(\[(?<dbhost_address>[.\d]+)\]){0,1}\s+(?<message>.*)$' }, 'pacemaker' => { 'format' => 'regex', 'regex' => '^\s*(?<log_time>[^ ]* {1,2}[^ ]* [^ ]*) \[(?<pid>\d+)\] (?<node>[\-\w]*)\s*(?<component>\w*):\s+(?<severity>\w+):\s+(?<message>.*)$', 'time_format' => '%b %d %H:%M:%S', 'time_keep' => false, 'time_key' => 'log_time' }, 'rabbitmq' => { 'format' => 'regex', 'regex' => '^=(?<severity>[^ ]\w+)\s+REPORT[=\s]*(?<log_time>[^ =][-:.\d\w]+)[\s=]+(?<message>.*)$', 'time_format' => '%d-%b-%Y::%H:%M:%S', 'time_keep' => false, 'time_key' => 'log_time' }, 'universal' => { 'format' => 'regex', 'regex' => '^(?<message>.*)$' }, 'uuid' => { 'format' => 'regex', 'regex' => '(?<uuid>[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})' }, 'ceph' => { 'format' => 'regex', 'regex' => '^(?<log_time>[^ ][-.\d\+:T]+[ ]*[.:\d]*)\s+(?<message>.*)$', 'time_format' => '%Y-%m-%d %H:%M:%S.%L', 'time_keep' => false, 'time_key' => 'log_time' }, 'java_multiline' => { 'format' => 'regex', 'regex' => '/^(?<time>\d{4}-\d{1,2}-\d{1,2} \d{1,2}:\d{1,2}:\d{1,2}) \[(?<thread>.*)\] (?<level>[^\s]+)(?<message>.*)/', 'time_key' => 'time', 'time_format' => '%Y-%m-%d %H:%M:%S' } }`
 
 ##### <a name="-fluentbit--multiline_parsers"></a>`multiline_parsers`
 
@@ -346,11 +400,15 @@ Data type: `Integer`
 
 Set the flush time in seconds. Everytime it timeouts, the engine will flush the records to the output plugin.
 
+Default value: `5`
+
 ##### <a name="-fluentbit--grace"></a>`grace`
 
 Data type: `Integer`
 
 Set the grace time in seconds. The engine loop uses a Grace timeout to define the wait time on exit.
+
+Default value: `5`
 
 ##### <a name="-fluentbit--daemon"></a>`daemon`
 
@@ -358,11 +416,15 @@ Data type: `Boolean`
 
 Boolean value to set if Fluent Bit should run as a Daemon (background) or not. Allowed values are: yes, no, on and off.
 
+Default value: `false`
+
 ##### <a name="-fluentbit--dns_mode"></a>`dns_mode`
 
 Data type: `Enum['UDP', 'TCP']`
 
 Sets the primary transport layer protocol used by the asynchronous DNS resolver.
+
+Default value: `'UDP'`
 
 ##### <a name="-fluentbit--log_file"></a>`log_file`
 
@@ -381,11 +443,15 @@ Values are: off, error, warn, info, debug and trace. Values are accumulative,
 e.g: if 'debug' is set, it will include error, info and debug.
 Note that trace mode is only available if Fluent Bit was built with the WITH_TRACE option enabled.
 
+Default value: `'info'`
+
 ##### <a name="-fluentbit--http_server"></a>`http_server`
 
 Data type: `Boolean`
 
 Enable built-in HTTP Server
+
+Default value: `false`
 
 ##### <a name="-fluentbit--http_listen"></a>`http_listen`
 
@@ -393,11 +459,15 @@ Data type: `Stdlib::IP::Address::Nosubnet`
 
 Set listening interface for HTTP Server when it's enabled
 
+Default value: `'0.0.0.0'`
+
 ##### <a name="-fluentbit--http_port"></a>`http_port`
 
 Data type: `Stdlib::Port`
 
 Set TCP Port for the HTTP Server
+
+Default value: `2020`
 
 ##### <a name="-fluentbit--coro_stack_size"></a>`coro_stack_size`
 
@@ -406,11 +476,15 @@ Data type: `Integer`
 Set the coroutines stack size in bytes.
 The value must be greater than the page size of the running system.
 
+Default value: `24576`
+
 ##### <a name="-fluentbit--scheduler_cap"></a>`scheduler_cap`
 
 Data type: `Integer`
 
 Set a maximum retry time in seconds. The property is supported from v1.8.7.
+
+Default value: `2000`
 
 ##### <a name="-fluentbit--scheduler_base"></a>`scheduler_base`
 
@@ -418,11 +492,15 @@ Data type: `Integer`
 
 Sets the base of exponential backoff. The property is supported from v1.8.7.
 
+Default value: `5`
+
 ##### <a name="-fluentbit--json_convert_nan_to_null"></a>`json_convert_nan_to_null`
 
 Data type: `Boolean`
 
 If enabled, NaN is converted to null when fluent-bit converts msgpack to json.
+
+Default value: `false`
 
 ##### <a name="-fluentbit--service"></a>`service`
 
@@ -456,11 +534,15 @@ Data type: `Enum['classic', 'yaml']`
 
 
 
+Default value: `'classic'`
+
 ##### <a name="-fluentbit--manage_package_repo"></a>`manage_package_repo`
 
 Data type: `Boolean`
 
 
+
+Default value: `true`
 
 ##### <a name="-fluentbit--package_ensure"></a>`package_ensure`
 
@@ -468,11 +550,15 @@ Data type: `String[1]`
 
 
 
+Default value: `'present'`
+
 ##### <a name="-fluentbit--package_name"></a>`package_name`
 
 Data type: `String[1]`
 
 
+
+Default value: `'fluent-bit'`
 
 ##### <a name="-fluentbit--manage_service"></a>`manage_service`
 
@@ -480,11 +566,15 @@ Data type: `Boolean`
 
 
 
+Default value: `true`
+
 ##### <a name="-fluentbit--service_enable"></a>`service_enable`
 
 Data type: `Boolean`
 
 
+
+Default value: `true`
 
 ##### <a name="-fluentbit--service_has_status"></a>`service_has_status`
 
@@ -492,11 +582,15 @@ Data type: `Boolean`
 
 
 
+Default value: `true`
+
 ##### <a name="-fluentbit--service_restart_command"></a>`service_restart_command`
 
 Data type: `Optional[String[1]]`
 
 
+
+Default value: `'systemctl restart fluent-bit'`
 
 ##### <a name="-fluentbit--service_has_restart"></a>`service_has_restart`
 
@@ -504,11 +598,15 @@ Data type: `Boolean`
 
 
 
+Default value: `true`
+
 ##### <a name="-fluentbit--service_override_unit_file"></a>`service_override_unit_file`
 
 Data type: `Boolean`
 
 
+
+Default value: `false`
 
 ##### <a name="-fluentbit--service_ensure"></a>`service_ensure`
 
@@ -516,11 +614,15 @@ Data type: `Stdlib::Ensure::Service`
 
 
 
+Default value: `'running'`
+
 ##### <a name="-fluentbit--service_name"></a>`service_name`
 
 Data type: `String[1]`
 
 
+
+Default value: `'fluent-bit'`
 
 ##### <a name="-fluentbit--restart_on_upgrade"></a>`restart_on_upgrade`
 
@@ -528,17 +630,23 @@ Data type: `Boolean`
 
 
 
+Default value: `true`
+
 ##### <a name="-fluentbit--manage_config_dir"></a>`manage_config_dir`
 
 Data type: `Boolean`
 
 
 
+Default value: `true`
+
 ##### <a name="-fluentbit--manage_data_dir"></a>`manage_data_dir`
 
 Data type: `Boolean`
 
 
+
+Default value: `true`
 
 ##### <a name="-fluentbit--inputs"></a>`inputs`
 
@@ -691,7 +799,7 @@ for output-forward plugin
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 fluentbit::pipeline { 'input-dummy':
@@ -700,7 +808,7 @@ fluentbit::pipeline { 'input-dummy':
 }
 ```
 
-##### 
+#####
 
 ```puppet
 fluentbit {
@@ -756,7 +864,7 @@ Configures fluentbit upstream
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 fluentbit::upstream { 'upstreams':
@@ -847,6 +955,7 @@ Hash[String, Struct[{
                           }]],
   Optional[parser]        => String[1],
   Optional[key_content]   => String[1],
+  Optional[key_group]     => String[1],
   Optional[flush_timeout] => Integer,
 }]]
 ```
@@ -923,4 +1032,3 @@ Struct[{
   Optional[tls_verify] => Enum['On', 'Off']
 }]
 ```
-

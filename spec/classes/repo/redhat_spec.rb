@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'spec_helper'
 
 describe 'fluentbit::repo::redhat' do
@@ -7,12 +9,12 @@ describe 'fluentbit::repo::redhat' do
       when 'RedHat'
         let(:facts) { os_facts }
 
-        version = os_facts[:os]['release']['major']
+        let(:version) { os_facts[:os]['release']['major'] }
 
         it {
           is_expected.to contain_yumrepo('fluent-bit').with(
             'baseurl' => "https://packages.fluentbit.io/centos/#{version}/",
-            'gpgkey'  => 'https://packages.fluentbit.io/fluentbit.key',
+            'gpgkey' => 'https://packages.fluentbit.io/fluentbit.key',
             'enabled' => '1',
             'gpgcheck' => '1',
           )

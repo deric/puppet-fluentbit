@@ -3,8 +3,7 @@
 require 'spec_helper'
 
 describe 'fluentbit::upstream' do
-  _, os_facts = on_supported_os.first
-  let(:facts) { os_facts }
+  let(:facts) { on_supported_os.values.first }
   let(:pre_condition) { 'include fluentbit' }
 
   context 'create upstreams' do

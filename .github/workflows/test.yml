@@ -7,11 +7,11 @@ on:
 jobs:
   rubocop:
     env:
-      BUNDLE_WITHOUT: release
+      BUNDLE_WITHOUT: development:system_tests:release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install Ruby ${{ matrix.ruby }}
+      - name: Install Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
@@ -20,17 +20,19 @@ jobs:
         run: bundle exec rake rubocop
   lint:
     env:
-      BUNDLE_WITHOUT: release
+      BUNDLE_WITHOUT: development:system_tests:release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install Ruby ${{ matrix.ruby }}
+      - name: Install Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
       - name: Puppet Lint
         run: bundle exec rake lint
+      - name: Validate syntax, metadata and REFERENCE.md
+        run: bundle exec rake validate
   yamllint:
     runs-on: ubuntu-latest
     steps:
@@ -48,12 +50,16 @@ jobs:
         ruby:
           - "3.2"
           - "3.3"
-        puppet:
+        # Puppet 9 gems are only published to Perforce's private registry,
+        # OpenVox is the API compatible open source distribution of Puppet.
+        openvox:
           - "~> 8.0"
+          - "~> 9.0"
 
-    name: "Ruby ${{ matrix.ruby }} - Puppet ${{ matrix.puppet }}"
+    name: "Ruby ${{ matrix.ruby }} - OpenVox ${{ matrix.openvox }}"
     env:
-      PUPPET_VERSION: ${{ matrix.puppet }}
+      OPENVOX_GEM_VERSION: ${{ matrix.openvox }}
+      BUNDLE_WITHOUT: development:system_tests:release
     steps:
       - uses: actions/checkout@v7
       - name: Install Ruby ${{ matrix.ruby }}
@@ -67,13 +73,18 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BEAKER_setfile: ${{ matrix.beaker }}
+      BEAKER_PUPPET_COLLECTION: ${{ matrix.collection }}
+      BUNDLE_WITHOUT: development:release
     strategy:
       fail-fast: false
       matrix:
         beaker:
           - debian12-64a
           # - centos9-64a
-    name: Acceptance / Image ${{ matrix.beaker }}
+        collection:
+          - openvox8
+          - openvox9
+    name: Acceptance / ${{ matrix.collection }} / Image ${{ matrix.beaker }}
     steps:
       - uses: actions/checkout@v7
       - name: Setup ruby

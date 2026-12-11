@@ -632,22 +632,25 @@ Manage fluentbit apt repo
 
 The following parameters are available in the `fluentbit::repo::debian` class:
 
-* [`key_fingerprint`](#-fluentbit--repo--debian--key_fingerprint)
 * [`key_location`](#-fluentbit--repo--debian--key_location)
+* [`key_name`](#-fluentbit--repo--debian--key_name)
 * [`flavour`](#-fluentbit--repo--debian--flavour)
 * [`release`](#-fluentbit--repo--debian--release)
-
-##### <a name="-fluentbit--repo--debian--key_fingerprint"></a>`key_fingerprint`
-
-Data type: `String[1]`
-
-GPG key identifier of the repository
 
 ##### <a name="-fluentbit--repo--debian--key_location"></a>`key_location`
 
 Data type: `Stdlib::HTTPUrl`
 
 GPG key URI
+
+##### <a name="-fluentbit--repo--debian--key_name"></a>`key_name`
+
+Data type: `String[1]`
+
+Filename of the keyring stored in `/etc/apt/keyrings`. The upstream key is
+ASCII-armored, so the name must end with `.asc`.
+
+Default value: `'fluentbit.asc'`
 
 ##### <a name="-fluentbit--repo--debian--flavour"></a>`flavour`
 

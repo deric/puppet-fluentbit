@@ -1,16 +1,17 @@
 # @summary Manage fluentbit apt repo
 #
-# @param key_fingerprint
-#   GPG key identifier of the repository
 # @param key_location
 #   GPG key URI
+# @param key_name
+#   Filename of the keyring stored in `/etc/apt/keyrings`. The upstream key is
+#   ASCII-armored, so the name must end with `.asc`.
 # @param flavour
 #   e.g. Debian/Ubuntu
 # @param release
 #   distribution code name
 class fluentbit::repo::debian (
   Stdlib::HTTPUrl $key_location,
-  String[1] $key_fingerprint,
+  String[1] $key_name = 'fluentbit.asc',
   String[1] $flavour = $facts['os']['distro']['id'],
   String[1] $release = $facts['os']['distro']['codename'],
 ) {
@@ -24,7 +25,7 @@ class fluentbit::repo::debian (
     release  => $release,
     repos    => 'main',
     key      => {
-      id     => $key_fingerprint,
+      name   => $key_name,
       source => $key_location,
     },
     include  => {

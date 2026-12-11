@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+**Changes**
+
+ - [**BC**] Install the Debian/Ubuntu repository key as an apt keyring (`/etc/apt/keyrings/fluentbit.asc`, `signed-by`) instead of via the removed `apt-key` command. The `fluentbit::repo::debian::key_fingerprint` parameter was replaced by `key_name`, and `puppetlabs/apt` >= 9.2.0 is now required.
 
 ## [2026-09-18] Release 2.3.0
 

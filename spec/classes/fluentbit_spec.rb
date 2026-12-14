@@ -16,9 +16,9 @@ describe 'fluentbit' do
     it { is_expected.to contain_package('fluent-bit').with_ensure(%r{present|installed}) }
     it { is_expected.to contain_service('fluent-bit').with_ensure('running') }
 
-    it { is_expected.to contain_concat('/etc/fluent-bit/pipelines/inputs.conf') }
-    it { is_expected.to contain_concat('/etc/fluent-bit/pipelines/outputs.conf') }
-    it { is_expected.to contain_concat('/etc/fluent-bit/pipelines/filters.conf') }
+    it { is_expected.to contain_concat('/etc/fluent-bit/pipelines/inputs.conf').with_order('numeric') }
+    it { is_expected.to contain_concat('/etc/fluent-bit/pipelines/outputs.conf').with_order('numeric') }
+    it { is_expected.to contain_concat('/etc/fluent-bit/pipelines/filters.conf').with_order('numeric') }
 
     it {
       is_expected.to contain_file('/etc/fluent-bit').with(
@@ -69,6 +69,19 @@ describe 'fluentbit' do
     end
 
     it { is_expected.to compile.with_all_deps }
+
+    context 'without managing config dir' do
+      let(:params) do
+        {
+          format: 'yaml',
+          manage_config_dir: false,
+          includes: ['/etc/fluent-bit/extra.yaml'],
+        }
+      end
+
+      it { is_expected.to compile.with_all_deps }
+      it { is_expected.to contain_file('/etc/fluent-bit/fluent-bit.yaml').with_content(%r{- "/etc/fluent-bit/extra.yaml"}) }
+    end
 
     it { is_expected.not_to contain_concat('/etc/fluent-bit/pipelines/inputs.conf') }
     it { is_expected.not_to contain_concat('/etc/fluent-bit/pipelines/outputs.conf') }

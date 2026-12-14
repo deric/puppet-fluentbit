@@ -843,7 +843,8 @@ fluent-bit plugin name to be used
 
 Data type: `Integer`
 
-Order to be applied to concat::fragment
+Order to be applied to concat::fragment (`classic` format only). Fragments are sorted
+numerically, ties are broken by resource title.
 
 Default value: `10`
 

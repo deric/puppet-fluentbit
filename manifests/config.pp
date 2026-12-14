@@ -46,6 +46,7 @@ class fluentbit::config (
         mode           => $fluentbit::config_file_mode,
         require        => File[$config_dir],
         ensure_newline => true,
+        order          => 'numeric',
       }
 
       concat {
@@ -84,7 +85,7 @@ class fluentbit::config (
       $fluentbit::parsers_path,
       $fluentbit::plugins_path,
       $fluentbit::streams_path,
-    ] + $fluenbit::includes
+    ] + $fluentbit::includes
   }
 
   $classic_includes = {

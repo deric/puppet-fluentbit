@@ -22,6 +22,22 @@ describe 'fluentbit::pipeline' do
 
     it { is_expected.to contain_concat__fragment('pipeline-input').with_content(%r{Name\s+tail\n}) }
     it { is_expected.to contain_concat__fragment('pipeline-input').with_content(%r{path\s+/var/log/syslog\n}) }
+    it { is_expected.to contain_concat__fragment('pipeline-input').with_order(10) }
+  end
+
+  context 'input plugin in classic format with custom order' do
+    let(:pre_condition) { "class { 'fluentbit': format => 'classic' }" }
+    let(:title) { 'input' }
+    let(:params) do
+      {
+        pipeline: 'input',
+        plugin: 'tail',
+        order: 5,
+      }
+    end
+
+    it { is_expected.to compile }
+    it { is_expected.to contain_concat__fragment('pipeline-input').with_order(5) }
   end
 
   context 'input plugin in yaml format' do

@@ -24,7 +24,8 @@
 #
 # @param pipeline Defines the pipeline type to be configured
 # @param plugin fluent-bit plugin name to be used
-# @param order Order to be applied to concat::fragment
+# @param order Order to be applied to concat::fragment (`classic` format only). Fragments are sorted
+#   numerically, ties are broken by resource title.
 # @param properties Hash of rest of properties needed to configure the pipeline-plugin
 #
 define fluentbit::pipeline (
@@ -73,11 +74,11 @@ define fluentbit::pipeline (
   if $fluentbit::format == 'classic' {
     concat::fragment { "pipeline-${title}":
       target  => "${fluentbit::pipelines_path}/${pipeline}s.conf",
+      order   => $order,
       content => epp('fluentbit/pipeline.conf.epp',
         {
           name          => $plugin,
           pipeline_type => $pipeline,
-          order         => $order,
           properties    => $db_settings
           + { alias => $title }
           + $properties
